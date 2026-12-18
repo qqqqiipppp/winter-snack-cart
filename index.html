@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>겨울밤 포장마차</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="rotate-hint">휴대폰을 가로로 돌려 주세요</div>
+<div id="stage">
+  <div id="snow"></div>
+  <svg id="awning" width="1280" height="86" aria-hidden="true"><defs><pattern id="stripe" width="160" height="10" patternUnits="userSpaceOnUse"><rect width="80" height="10" fill="#D93F2C"/><rect x="80" width="80" height="10" fill="#FFF0D2"/></pattern></defs><path id="awning-path" fill="url(#stripe)" stroke="#3B2314" stroke-width="4"/></svg>
+
+  <!-- 가게 고르기 -->
+  <section id="screen-select" class="screen">
+    <h1 class="title">어떤 가게를 열까?</h1>
+    <p class="subtitle">하나를 골라 오늘 밤 장사를 시작해요</p>
+    <div class="cards">
+      <button class="card" id="pick-tteok" disabled><span class="card-name">떡볶이 가게</span><span class="level hard">어려움</span><span class="soon">준비 중</span></button>
+      <button class="card" id="pick-bungeo"><span class="card-name">붕어빵 가게</span><span class="level easy">쉬움</span><span class="card-art" id="card-art-bungeo"></span><span class="card-go">장사 시작!</span></button>
+      <button class="card" id="pick-hotteok" disabled><span class="card-name">호떡 가게</span><span class="level normal">보통</span><span class="soon">준비 중</span></button>
+    </div>
+  </section>
+
+  <!-- 장사 화면 -->
+  <section id="screen-game" class="screen">
+    <div class="hud">
+      <div class="pill"><span class="coin">원</span><span id="hud-money">0</span></div>
+      <div class="pill">손님 <span id="hud-served">0</span></div>
+      <div class="pill">만족 <span id="hud-sat">-</span></div>
+      <div class="sign">붕어빵 가게</div>
+      <div class="pill clock" id="hud-clock">17:00</div>
+      <button class="pill pause" id="btn-pause" aria-label="일시정지">II</button>
+    </div>
+
+    <div id="prep-panel">
+      <div class="prep-title">오픈 준비 <span id="prep-time">60</span>초</div>
+      <ul class="prep-list">
+        <li id="chk-batter">반죽 섞기</li>
+        <li id="chk-red">팥 채우기</li>
+        <li id="chk-cream">슈크림 채우기</li>
+        <li id="chk-gas">가스 켜기 (예열)</li>
+        <li id="chk-oil">틀에 기름</li>
+      </ul>
+      <button id="btn-open" class="big-btn">준비 끝! 문 열기</button>
+    </div>
+
+    <div id="line"><span class="line-label">줄</span><div id="line-heads"></div></div>
+
+    <div class="seat" id="seat-0">
+      <div class="gauge"><div class="gauge-fill"></div></div>
+      <button class="cust" aria-label="왼쪽 손님"></button>
+      <div class="bubble"></div>
+    </div>
+    <div class="seat" id="seat-1">
+      <div class="gauge"><div class="gauge-fill"></div></div>
+      <button class="cust" aria-label="오른쪽 손님"></button>
+      <div class="bubble"></div>
+    </div>
+
+    <div id="counter">
+      <button class="spot" id="spot-0" aria-label="왼쪽 손님 자리"></button>
+      <button class="spot" id="spot-1" aria-label="오른쪽 손님 자리"></button>
+    </div>
+
+    <div id="mold-panel">
+      <span class="chip">붕어빵 틀</span>
+      <div id="carousel"></div>
+      <button id="mold-hit" aria-label="앞쪽 틀 누르기"></button>
+      <button class="rot" id="rot-left" aria-label="틀 왼쪽으로 돌리기">◀</button>
+      <button class="rot" id="rot-right" aria-label="틀 오른쪽으로 돌리기">▶</button>
+      <div id="hint"></div>
+    </div>
+
+    <div id="rack-panel">
+      <span class="chip">따끈 진열대</span>
+      <div id="rack-grid"></div>
+    </div>
+
+    <div id="tools">
+      <button class="tool" id="t-mix"><span class="ico"></span><span class="lbl">반죽 섞기</span><span class="qty" id="q-batter">0</span></button>
+      <button class="tool" id="t-pour"><span class="ico"></span><span class="lbl">반죽 붓기</span></button>
+      <div class="tool-wrap"><button class="tool" id="t-red"><span class="ico"></span><span class="lbl">팥 넣기</span><span class="qty" id="q-red">0</span></button><button class="refill" id="r-red" aria-label="팥 채우기">+</button></div>
+      <div class="tool-wrap"><button class="tool" id="t-cream"><span class="ico"></span><span class="lbl">슈크림 넣기</span><span class="qty" id="q-cream">0</span></button><button class="refill" id="r-cream" aria-label="슈크림 채우기">+</button></div>
+      <button class="tool" id="t-brush"><span class="ico"></span><span class="lbl">기름 솔</span><span class="oil"><span id="oil-fill"></span></span></button>
+      <button class="tool" id="t-hook"><span class="ico"></span><span class="lbl">갈고리</span></button>
+      <button class="tool" id="t-gas"><span class="ico"></span><span class="lbl" id="gas-lbl">가스 켜기</span></button>
+    </div>
+
+    <div id="shelf">
+      <div class="shelf-title">담기</div>
+      <button class="shelf-btn" id="c-bag"><span class="ico"></span>종이봉투</button>
+      <button class="shelf-btn" id="c-plate"><span class="ico"></span>접시</button>
+      <p class="shelf-help">손님을 누르고<br>그릇 → 붕어빵 순서로 눌러요</p>
+    </div>
+
+    <div id="busy"><div class="busy-box"><span id="busy-text"></span><div class="busy-bar"><div id="busy-fill"></div></div></div></div>
+    <div id="toast"></div>
+
+    <div id="pause-panel" class="overlay">
+      <div class="dialog">
+        <div class="dialog-title">잠깐 쉬는 중</div>
+        <button class="big-btn" id="btn-resume">계속하기</button>
+        <button class="big-btn ghost" id="btn-quit">그만하고 가게 고르기</button>
+      </div>
+    </div>
+
+    <div id="result-panel" class="overlay">
+      <div class="dialog">
+        <div class="dialog-title">오늘 장사 끝!</div>
+        <div id="stars"></div>
+        <div id="result-bars"></div>
+        <div id="result-nums"></div>
+        <button class="big-btn" id="btn-again">다시 하기</button>
+        <button class="big-btn ghost" id="btn-home">가게 고르기</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/ui/main.js"></script>
+</body>
+</html>

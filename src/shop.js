@@ -35,6 +35,7 @@ export class BungeoShop {
     this.phase = 'prep'; // 'prep' | 'open' | 'closed'
     this.elapsed = 0; // 지금 단계에서 지난 초
     this.mold = new Mold();
+    this.mold.oil = 0; // 기름칠은 오픈 준비에서 한다
     this.rack = new Rack();
     this.stock = { batter: 0, red: 0, cream: 0, pizza: 0 };
     this.preheated = false;
@@ -90,6 +91,14 @@ export class BungeoShop {
     }
     this.fillSeats();
     if (this.elapsed >= DAY.openSec) this.phase = 'closed';
+  }
+
+  // 준비를 일찍 마치면 남은 준비 시간을 건너뛰고 문을 연다
+  openNow() {
+    if (this.phase !== 'prep') return 'wrong';
+    this.phase = 'open';
+    this.elapsed = 0;
+    return 'ok';
   }
 
   spawn() {

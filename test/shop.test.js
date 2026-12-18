@@ -75,6 +75,15 @@ test('하루: 준비 60초 → 영업 540초(17시~22시) → 정산', () => {
   assert.equal(shop.phase, 'closed');
 });
 
+test('준비를 일찍 마치면 바로 문을 열 수 있다 (영업 시간은 그대로 540초)', () => {
+  const shop = new BungeoShop();
+  run(shop, 20);
+  assert.equal(shop.openNow(), 'ok');
+  assert.equal(shop.phase, 'open');
+  assert.equal(shop.timeLeft, 540);
+  assert.equal(shop.openNow(), 'wrong');
+});
+
 test('손님 간격: 몰림(18:30~20:00)은 보통의 절반', () => {
   assert.equal(spawnInterval(17.5), 27);
   assert.equal(spawnInterval(18.5), 9);
