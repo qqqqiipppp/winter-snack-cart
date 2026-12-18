@@ -1,0 +1,8 @@
+{
+  "name": "winter-snack-cart",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
